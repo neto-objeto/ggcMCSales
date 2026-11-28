@@ -73,7 +73,7 @@ Public Class OGCallManager
     Public Const pxeCOS_CA = "MCCA" 'credit application
     Public Const pxeCOS_GANADO = "GNDO" 'Ganado Online
 
-    Public Event MasterRetrieved(ByVal Index As Integer, _
+    Public Event MasterRetrieved(ByVal Index As Integer,
                                   ByVal Value As Object)
 
     Public Property Master(ByVal Index As Integer) As Object
@@ -236,8 +236,8 @@ Public Class OGCallManager
     'Public Function SaveTransaction
     'This object does not implement Update
     Public Function SaveTransaction() As Boolean
-        If Not (p_nEditMode = xeEditMode.MODE_ADDNEW Or _
-                p_nEditMode = xeEditMode.MODE_READY Or _
+        If Not (p_nEditMode = xeEditMode.MODE_ADDNEW Or
+                p_nEditMode = xeEditMode.MODE_READY Or
                 p_nEditMode = xeEditMode.MODE_UPDATE) Then
 
             MsgBox("Invalid Edit Mode detected!", MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, p_sMsgHeadr)
@@ -269,44 +269,44 @@ Public Class OGCallManager
                     End If
 
                     'create entry on hotline outgoing
-                    lsSQL = "INSERT INTO HotLine_Outgoing SET" & _
-                                "  sTransNox = " & strParm(GetNextCode("HotLine_Outgoing", "sTransNox", True, p_oApp.Connection, True, p_oApp.BranchCode)) & _
-                                ", dTransact = " & dateParm(p_oApp.SysDate) & _
-                                ", sDivision = " & strParm("TLM") & _
-                                ", sMobileNo = " & strParm(IIf(p_oDTMstr(0)("sMobileNo").Length = 11, "+63" & Right(p_oDTMstr(0)("sMobileNo"), 10), p_oDTMstr(0)("sMobileNo"))) & _
-                                ", sMessagex = " & strParm("Guanzon Group: Your endorsement code is " & p_oDTMstr(0)("sApprovCd") & ". Present this to any Guanzon motorcycle shop on your purchase. For inquiries, contact us at " & getHotline(p_oDTMstr(0)("cSubscrbr")) & ". Thank you.") & _
-                                ", cSubscrbr = " & strParm(p_oDTMstr(0)("cSubscrbr")) & _
-                                ", dDueUntil = " & dateParm(DateAdd(DateInterval.Day, 5, p_oApp.SysDate)) & _
-                                ", cSendStat = " & strParm(xeLogical.NO) & _
-                                ", nNoRetryx = " & strParm(xeLogical.NO) & _
-                                ", sUDHeader = " & strParm("") & _
-                                ", sReferNox = " & strParm(p_oDTMstr(0)("sTransNox")) & _
-                                ", sSourceCd = " & strParm(pxeSourceCode) & _
-                                ", cTranStat = " & strParm(xeLogical.NO) & _
-                                ", nPriority = 1 " & _
-                                ", sModified = " & strParm(p_oApp.UserID) & _
+                    lsSQL = "INSERT INTO HotLine_Outgoing SET" &
+                                "  sTransNox = " & strParm(GetNextCode("HotLine_Outgoing", "sTransNox", True, p_oApp.Connection, True, p_oApp.BranchCode)) &
+                                ", dTransact = " & dateParm(p_oApp.SysDate) &
+                                ", sDivision = " & strParm("TLM") &
+                                ", sMobileNo = " & strParm(IIf(p_oDTMstr(0)("sMobileNo").Length = 11, "+63" & Right(p_oDTMstr(0)("sMobileNo"), 10), p_oDTMstr(0)("sMobileNo"))) &
+                                ", sMessagex = " & strParm("Guanzon Group: Your endorsement code is " & p_oDTMstr(0)("sApprovCd") & ". Present this to any Guanzon motorcycle shop on your purchase. For inquiries, contact us at " & getHotline(p_oDTMstr(0)("cSubscrbr")) & ". Thank you.") &
+                                ", cSubscrbr = " & strParm(p_oDTMstr(0)("cSubscrbr")) &
+                                ", dDueUntil = " & dateParm(DateAdd(DateInterval.Day, 5, p_oApp.SysDate)) &
+                                ", cSendStat = " & strParm(xeLogical.NO) &
+                                ", nNoRetryx = " & strParm(xeLogical.NO) &
+                                ", sUDHeader = " & strParm("") &
+                                ", sReferNox = " & strParm(p_oDTMstr(0)("sTransNox")) &
+                                ", sSourceCd = " & strParm(pxeSourceCode) &
+                                ", cTranStat = " & strParm(xeLogical.NO) &
+                                ", nPriority = 1 " &
+                                ", sModified = " & strParm(p_oApp.UserID) &
                                 ", dModified = " & dateParm(p_oApp.SysDate)
 
                     Call p_oApp.Execute(lsSQL, "HotLine_Outgoing")
 
                     p_oDTMstr(0)("cSMSStatx") = "1"
                 Case "NN"
-                    lsSQL = "INSERT INTO HotLine_Outgoing SET" & _
-                            "  sTransNox = " & strParm(GetNextCode("HotLine_Outgoing", "sTransNox", True, p_oApp.Connection, True, p_oApp.BranchCode)) & _
-                            ", dTransact = " & dateParm(p_oApp.SysDate) & _
-                            ", sDivision = " & strParm("TLM") & _
-                            ", sMobileNo = " & strParm(IIf(p_oDTMstr(0)("sMobileNo").Length = 11, "+63" & Right(p_oDTMstr(0)("sMobileNo"), 10), p_oDTMstr(0)("sMobileNo"))) & _
-                            ", sMessagex = " & strParm("Guanzon Group: Thank you for answering our call. For discounts and other concern, contact us at GLOBE-09178682713, SMART-09988577098, SUN-09258218445.") & _
-                            ", cSubscrbr = " & strParm(p_oDTMstr(0)("cSubscrbr")) & _
-                            ", dDueUntil = " & dateParm(DateAdd(DateInterval.Day, 5, p_oApp.SysDate)) & _
-                            ", cSendStat = " & strParm(xeLogical.NO) & _
-                            ", nNoRetryx = " & strParm(xeLogical.NO) & _
-                            ", sUDHeader = " & strParm("") & _
-                            ", sReferNox = " & strParm(p_oDTMstr(0)("sTransNox")) & _
-                            ", sSourceCd = " & strParm("TLMH") & _
-                            ", cTranStat = " & strParm(xeLogical.NO) & _
-                            ", nPriority = 1 " & _
-                            ", sModified = " & strParm(p_oApp.UserID) & _
+                    lsSQL = "INSERT INTO HotLine_Outgoing SET" &
+                            "  sTransNox = " & strParm(GetNextCode("HotLine_Outgoing", "sTransNox", True, p_oApp.Connection, True, p_oApp.BranchCode)) &
+                            ", dTransact = " & dateParm(p_oApp.SysDate) &
+                            ", sDivision = " & strParm("TLM") &
+                            ", sMobileNo = " & strParm(IIf(p_oDTMstr(0)("sMobileNo").Length = 11, "+63" & Right(p_oDTMstr(0)("sMobileNo"), 10), p_oDTMstr(0)("sMobileNo"))) &
+                            ", sMessagex = " & strParm("Guanzon Group: Thank you for answering our call. For discounts and other concern, contact us at GLOBE-09178682713, SMART-09988577098, SUN-09258218445.") &
+                            ", cSubscrbr = " & strParm(p_oDTMstr(0)("cSubscrbr")) &
+                            ", dDueUntil = " & dateParm(DateAdd(DateInterval.Day, 5, p_oApp.SysDate)) &
+                            ", cSendStat = " & strParm(xeLogical.NO) &
+                            ", nNoRetryx = " & strParm(xeLogical.NO) &
+                            ", sUDHeader = " & strParm("") &
+                            ", sReferNox = " & strParm(p_oDTMstr(0)("sTransNox")) &
+                            ", sSourceCd = " & strParm("TLMH") &
+                            ", cTranStat = " & strParm(xeLogical.NO) &
+                            ", nPriority = 1 " &
+                            ", sModified = " & strParm(p_oApp.UserID) &
                             ", dModified = " & dateParm(p_oApp.SysDate)
 
                     Call p_oApp.Execute(lsSQL, "HotLine_Outgoing")
@@ -483,9 +483,9 @@ Public Class OGCallManager
         lsSQL = ""
         Select Case p_cLeadSource
             Case "0"
-                lsSQL = " AND sSourceCd NOT IN ('" & pxeCOS_LENDING & _
-                                                "', '" & pxeCOS_MCSALES & _
-                                                "', '" & pxeCOS_CA & _
+                lsSQL = " AND sSourceCd NOT IN ('" & pxeCOS_LENDING &
+                                                "', '" & pxeCOS_MCSALES &
+                                                "', '" & pxeCOS_CA &
                                                 "', '" & pxeCOS_MPINQR & "')"
             Case "1"
                 lsSQL = " AND sSourceCd = " & strParm(pxeCOS_LENDING)
@@ -495,21 +495,30 @@ Public Class OGCallManager
                 lsSQL = " AND sSourceCd = " & strParm(pxeCOS_CA)
         End Select
 
-        Select Case p_cSubscriber
-            Case "1"
-                lsCondition = " AND cSubscrbr IN ('1', '2')"
-            Case "3"
-                lsCondition = " AND cSubscrbr IN ('1', '2', '3')"
-            Case Else
-                lsCondition = " AND cSubscrbr = " & strParm(p_cSubscriber)
-        End Select
+        'Select Case p_cSubscriber
+        '    Case "1"
+        '        lsCondition = " AND cSubscrbr IN ('1', '2', '3')"
+        '    Case "3"
+        '        lsCondition = " AND cSubscrbr IN ('1', '2', '3')"
+        '    Case Else
+        '        lsCondition = " AND cSubscrbr = " & strParm(p_cSubscriber)
+        'End Select
 
-        lsSQL = "SELECT sTransNox, sAgentIDx" & _
-                " FROM " & p_sMasTable & _
-                " WHERE (cTranStat = '0'" & _
-                    " OR (cTranStat = '1' AND sAgentIDx = " & strParm(p_oApp.UserID) & "))" & _
-                    lsCondition & _
-                    lsSQL & _
+        'mnv allnetwork na sila
+        'lsSQL = "SELECT sTransNox, sAgentIDx" &
+        '        " FROM " & p_sMasTable &
+        '        " WHERE (cTranStat = '0'" &
+        '            " OR (cTranStat = '1' AND sAgentIDx = " & strParm(p_oApp.UserID) & "))" &
+        '            lsCondition &
+        '            lsSQL &
+        '        " ORDER BY dTransact ASC, cTranStat DESC, sAgentIDx DESC"
+
+
+        lsSQL = "SELECT sTransNox, sAgentIDx" &
+                " FROM " & p_sMasTable &
+                " WHERE (cTranStat = '0'" &
+                    " OR (cTranStat = '1' AND sAgentIDx = " & strParm(p_oApp.UserID) & "))" &
+                    lsSQL &
                 " ORDER BY dTransact ASC, cTranStat DESC, sAgentIDx DESC"
 
         Debug.Print(lsSQL)
@@ -525,10 +534,13 @@ Public Class OGCallManager
         Dim loDta As DataTable
 
         Select Case p_cSubscriber
-            Case "1"
-                lsCondition = " AND cSubscrbr IN ('1', '2')"
-            Case "3"
-                lsCondition = " AND cSubscrbr IN ('1', '2', '3')"
+
+            Case "1" 'allnetwork
+                lsCondition = ""
+                'lsCondition = " AND cSubscrbr IN ('1', '2')"
+            Case "3" 'allnetwork
+                lsCondition = ""
+                'lsCondition = " AND cSubscrbr IN ('1', '2', '3')"
             Case "4"
                 lsCondition = ""
             Case Else
@@ -540,7 +552,7 @@ getLead:
                 " FROM " & p_sMasTable &
                 " WHERE ((sAgentIDx = " & strParm(p_oApp.UserID) & " AND cTranStat = '1') OR (IFNULL(sAgentIDx, '') = '' AND cTranStat = '0'))" &
                     lsCondition &
-                " ORDER BY cTranStat DESC" & _
+                " ORDER BY cTranStat DESC" &
                 " LIMIT 1"
 
         loDta = p_oApp.ExecuteQuery(lsSQL)
@@ -594,7 +606,13 @@ getLead:
                     End If
             End Select
 
-            GoTo getLead
+            loDta = p_oApp.ExecuteQuery(lsSQL)
+            If loDta.Rows.Count > 0 Then
+                Return loDta(0)("sTransNox")
+            End If
+            MsgBox("Unable to create leads at the moment." & vbCrLf & vbCrLf &
+                                "Please try again after a few minutes.", vbInformation, "Notice")
+            Return ""
         Else
             lsSQL = loDta(0)("sTransNox")
         End If
